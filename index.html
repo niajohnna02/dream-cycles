@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dream Cycles</title>
+
+  <!-- Cursive romantic fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- TOP NAV (shown only in game scenes) -->
+  <header class="topbar hidden" id="topbar">
+    <button class="pill" id="homeBtn">← home</button>
+
+    <div class="pill stat">
+      flowers <span id="flowersCount">0</span>
+    </div>
+
+    <div class="topbarRight">
+      <button class="pill ghost" id="viewOrderBtn">view order ♡</button>
+      <button class="pill" id="newCustomerBtn">new customer</button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <main class="home" id="home">
+    <h1 class="title">Dream Cycles</h1>
+    <p class="tagline">every dream deserves a gentle cycle — just like your clothes ♡</p>
+    <p class="subtitle">click the laundromat ♡</p>
+
+    <div class="homeArtWrap">
+      <img
+        src="assets/laundry-home.png"
+        alt="Laundromat Home"
+        class="homeArt"
+        id="homeArt"
+        draggable="false"
+      />
+    </div>
+  </main>
+
+  <!-- FOLDING ROOM SCENE -->
+  <main class="scene hidden" id="foldingScene">
+    <div class="sceneHeader">
+      <h2 class="sceneTitle">folding room</h2>
+      <p class="sceneHint">click on the clothes from the basket to bring them to the table ♡</p>
+    </div>
+
+    <section class="stations">
+      <!-- washer -->
+      <div class="station station--washer">
+        <img src="assets/washing-machine.png" alt="washing machine" class="propImage washerImage" draggable="false"/>
+        <!-- <p class="stationLabel">washing machine</p> -->
+      </div>
+
+      <!-- basket -->
+      <div class="station station--basket" id="basketStation">
+        <div class="basketStage" id="basketStage" aria-label="basket stage">
+          <img src="assets/laundry-basket.png" alt="laundry basket" class="propImage basketImage" draggable="false"/>
+          <!-- clothes spawn here -->
+          <div class="clothesLayer" id="clothesLayer"></div>
+        </div>
+        <!-- <p class="stationLabel">basket</p> -->
+      </div>
+
+      <!-- table -->
+      <div class="station station--table">
+        <div class="tableStage" id="tableStage">
+          <img src="assets/laundry-table.png" alt="folding table" class="propImage tableImage" draggable="false"/>
+
+          <!-- drop overlay (we keep it invisible until dragging) -->
+          <div class="dropZone" id="dropZone">
+            <span class="dropText">drop items here</span>
+          </div>
+
+          <!-- placed items (snapped) -->
+          <div class="tableItems" id="tableItems"></div>
+        </div>
+
+        <div class="tableActions">
+          <button class="pill big" id="printTicketBtn" disabled>fold & print ticket</button>
+          <p class="tinyNote" id="printHint">complete the order to print ♡</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PICKUP SCENE -->
+  <main class="scene hidden" id="pickupScene">
+    <div class="sceneHeader">
+      <h2 class="sceneTitle">pickup counter</h2>
+      <p class="sceneHint">match the ticket to deliver the folded clothes ♡</p>
+    </div>
+
+    <section class="pickupLayout">
+      <div class="pickupCard">
+        <p class="pickupTitle">ticket</p>
+        <div class="ticketBox" id="ticketBox"></div>
+        <p class="tinyNote">remember this number ♡</p>
+      </div>
+
+      <div class="pickupCard">
+        <p class="pickupTitle">pickup station</p>
+        <div class="pickupInputs">
+          <input class="ticketInput" id="ticketInput" placeholder="enter ticket #" inputmode="numeric" />
+          <button class="pill" id="deliverBtn">deliver</button>
+        </div>
+        <p class="tinyNote" id="deliverHint">deliver the correct order ♡</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ORDER MODAL (used for intro + "view order") -->
+  <div class="modalBackdrop hidden" id="orderModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modalTop">
+        <div class="customerRow">
+          <img id="customerAvatar" src="assets/avatar1.png" class="customerAvatar" alt="customer avatar" />
+          <div>
+            <p class="customerName" id="customerName">Soft Customer</p>
+            <p class="customerLine">Order:</p>
+          </div>
+        </div>
+
+        <button class="iconBtn" id="closeOrderModal" aria-label="close">✕</button>
+      </div>
+
+      <ul class="orderList" id="orderList"></ul>
+
+      <div class="modalActions">
+        <button class="pill big" id="orderOkBtn">ok, i got it ♡</button>
+      </div>
+
+      <p class="modalNote">come pick up your clothes… i’ve had them folded ♡</p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
